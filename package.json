@@ -13,11 +13,16 @@
     "regression": "npx playwright test --grep @Regression",
     "WebTests": "npx playwright test --grep @Web",
     "SmokaTests": "npx playwright test --grep @SmokeTest",
-    "APITest": "npx playwright test --grep @API"
+    "APITest": "npx playwright test --grep @API",
+    "cucumberRegression":"npx cucumber-js GherkinsFeatures/OrderCreation.feature --tags '@Regression' --retry 1 --exit --format progress --format html:cucumber-report.html"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.0",
+    "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.5",
-    "allure-playwright": "^2.37.0"
+    "allure-playwright": "^3.14.0",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@cucumber/cucumber": "^13.3.0"
   }
 }

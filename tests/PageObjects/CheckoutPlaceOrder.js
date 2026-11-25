@@ -14,78 +14,78 @@ class CheckoutPlaceOrder {
 
     }
     // Assertion example - in cart
-    async cartpage() {
+    async cartpage(productName) {
         await this.page.waitForLoadState('networkidle');
-        await expect(this.page.getByText('ZARA COAT 3')).toBeVisible();
-
+        await this.page.locator("div li").first().waitFor();
+        await expect(this.page.getByText(productName)).toBeVisible();
     }
     async withItemCheckout() {
 
-        await this.checkout.click();
-        //asseration 
-        //await this.page.waitForLoadState('networkidle');
-        // Wait for the shipping section to appear
-        await this.page.locator('.payment__shipping').waitFor({ state: 'visible' });
+    await this.checkout.click();
+    //asseration 
+    //await this.page.waitForLoadState('networkidle');
+    // Wait for the shipping section to appear
+    await this.page.locator('.payment__shipping').waitFor({ state: 'visible' });
 
-        await expect(
-            this.page.locator('.payment__title', { hasText: 'Shipping Information' })
-        ).toBeVisible();
-    }
+    await expect(
+        this.page.locator('.payment__title', { hasText: 'Shipping Information' })
+    ).toBeVisible();
+}
     async dropdownlist() {
-        // Clear field
-        await this.country.fill("");
-        await this.page.waitForTimeout(300);
+    // Clear field
+    await this.country.fill("");
+    await this.page.waitForTimeout(300);
 
-        // Type slowly to trigger Angular autocomplete
-        await this.country.type("Uni", { delay: 300 });
-        await this.page.waitForTimeout(500);
+    // Type slowly to trigger Angular autocomplete
+    await this.country.type("Uni", { delay: 300 });
+    await this.page.waitForTimeout(500);
 
-        // Wait for dropdown to be visible
-        await this.dropdown.waitFor({ state: "visible" });
+    // Wait for dropdown to be visible
+    await this.dropdown.waitFor({ state: "visible" });
 
-        const count = await this.optionCount.count();
+    const count = await this.optionCount.count();
 
-        for (let i = 0; i < count; i++) {
-            const text = (await this.optionCount.nth(i).textContent()).trim();
-            if (text === "United States") {
-                await this.optionCount.nth(i).click();
-                break;
-            }
+    for (let i = 0; i < count; i++) {
+        const text = (await this.optionCount.nth(i).textContent()).trim();
+        if (text === "United States") {
+            await this.optionCount.nth(i).click();
+            break;
         }
     }
+}
 
     async PaymentSubmitOrder() {
 
-        // Step 1: Select country FIRST
-        await this.dropdownlist();
+    // Step 1: Select country FIRST
+    await this.dropdownlist();
 
-        // Step 2: Now wait for state dropdown to be ready
-        /*await this.state.first().waitFor({ state: 'attached' });
-        await this.state.first().waitFor({ state: 'visible' });
-        await this.state.first().waitFor({ state: 'enabled' });
-        */
-        await expect(this.state.first()).toBeVisible();
-        await expect(this.state.first()).toBeEnabled();
-        // Step 3: Select state options
-        await this.state.nth(0).selectOption('11');
-        await this.state.nth(1).selectOption('26');
+    // Step 2: Now wait for state dropdown to be ready
+    /*await this.state.first().waitFor({ state: 'attached' });
+    await this.state.first().waitFor({ state: 'visible' });
+    await this.state.first().waitFor({ state: 'enabled' });
+    */
+    await expect(this.state.first()).toBeVisible();
+    await expect(this.state.first()).toBeEnabled();
+    // Step 3: Select state options
+    await this.state.nth(0).selectOption('11');
+    await this.state.nth(1).selectOption('26');
 
-        // Step 4: Fill card details
-        await this.card.nth(0).fill("4012000077777");
-        await this.card.nth(1).fill("432");
-        await this.card.nth(2).fill("Yilma D");
+    // Step 4: Fill card details
+    await this.card.nth(0).fill("4012000077777");
+    await this.card.nth(1).fill("432");
+    await this.card.nth(2).fill("Yilma D");
 
-        // Step 5: Submit order
-        await this.submit.click();
+    // Step 5: Submit order
+    await this.submit.click();
 
-        // Step 6: Wait for Thank You page
-        await this.page.locator('.hero-primary').waitFor({ state: 'visible' });
-        await expect(this.page.locator(".hero-primary"))
-            .toHaveText(" Thankyou for the order. ");
+    // Step 6: Wait for Thank You page
+    await this.page.locator('.hero-primary').waitFor({ state: 'visible' });
+    await expect(this.page.locator(".hero-primary"))
+        .toHaveText(" Thankyou for the order. ");
 
-        const orderIdText = await this.orderId.textContent();
-        console.log(orderIdText);
-    }
+    const orderIdText = await this.orderId.textContent();
+    console.log(orderIdText);
+}
 
 }
 

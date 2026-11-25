@@ -12,11 +12,6 @@ Feature: Greeting
           | anshikaw@gmail.com | Learning@830$3mK3   |
 
 
-
-
-
-
-
 		Scenario Outline: Say bye
 		Given a login to Ecommerce2 application with "<username>" and "<password>"
 		Then Verify Error message is displayed
