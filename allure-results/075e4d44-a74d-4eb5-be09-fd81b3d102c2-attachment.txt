@@ -1,0 +1,5 @@
+=========Page Object Manager =======
+Products: [ 'ADIDAS ORIGINAL', 'ZARA COAT 3', 'iphone 13 pro' ]
+ | 6b0867f8f1e24e33a3cc9ed1 | 
+Thank You Page Order ID: 6b0867f8f1e24e33a3cc9ed1
+Row Order ID: 6b0867f8f1e24e33a3cc9ed1

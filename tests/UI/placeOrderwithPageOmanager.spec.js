@@ -22,7 +22,7 @@ test('@Regression Page object - Let us shop', async ({ page }) => {
     //Submit order and validate 
     const checkoutPlaceOrder = poManager.getCheckoutPlaceOrder();
     //checkout with item
-    await checkoutPlaceOrder.cartpage();
+    await checkoutPlaceOrder.cartpage(dataset.productName);
     await checkoutPlaceOrder.withItemCheckout();
     //await checkoutPlaceOrder.dropdownlist();
     await checkoutPlaceOrder.PaymentSubmitOrder();
